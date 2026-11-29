@@ -21,6 +21,7 @@ and project-authored benchmark metadata in:
   labels.json
   tasks.json
   queries.csv
+  query_index/
   videos.csv
   id_mapping.json
   paper_examples.json

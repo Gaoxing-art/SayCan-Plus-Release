@@ -17,9 +17,9 @@
     },
     {
       "path": "DATA_LICENSE.md",
-      "bytes": 7185,
-      "sha256": "ad2b9fa49e599f7785a44abb2d62ad4589b8deef7bcb39d5044c7cf9cd856a9c",
-      "git_blob_sha1": "7f9aee7ce5e2bae609523d3370a439d43b41ee05",
+      "bytes": 7201,
+      "sha256": "23fa535db1b7b715e91017c81711ebfe6ddd3258857ca337e29c844504389e31",
+      "git_blob_sha1": "cb84b3fc686fedbe0349e58f07adc94d3f71a002",
       "mode": "100644"
     },
     {
@@ -31,9 +31,9 @@
     },
     {
       "path": "LICENSE-ANNOTATIONS",
-      "bytes": 1443,
-      "sha256": "eb47d627e9301c388bf13b9c05cf0c61b67b582c5146a3917049d204af17b37a",
-      "git_blob_sha1": "2d417a280bc1ac2b182d96937015175e5c4429b4",
+      "bytes": 1458,
+      "sha256": "253976e07f4e054c6c1bf8f7cf65260e5b6d5da92e71312cb0c2bf4d15b07c95",
+      "git_blob_sha1": "30adf989e14c5638563a33ce6225d1af41c24352",
       "mode": "100644"
     },
     {
@@ -45,9 +45,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 4783,
-      "sha256": "2c2cf24e1410664a0def89984c52c158744910d35a1bbe67e8daaae75ce8336e",
-      "git_blob_sha1": "0e47464b78b0d064202475645dfcea37b5f1d219",
+      "bytes": 4880,
+      "sha256": "f266217d507da4d34b83951db26248bc93d3f21556ff4677f7614f7c5406b3c3",
+      "git_blob_sha1": "92c4db08fe1cb17af9e127a755c7eb576a056c65",
       "mode": "100644"
     },
     {
@@ -81,8 +81,8 @@
     {
       "path": "configs/dataset.json",
       "bytes": 186,
-      "sha256": "4537206ae49b79e2e1156e5f295a43709647bad6a9a09cbc0ddc9a598b2386cd",
-      "git_blob_sha1": "e1586f3dea6e0095cedb749087f8f77b224a0af8",
+      "sha256": "7b2d1bab6161c25b2c23212f63e00794c62391e29a428d2142f070017b43b220",
+      "git_blob_sha1": "91bdba44968ccfa1de23d15ceb9b542956aa9ac2",
       "mode": "100644"
     },
     {
@@ -710,9 +710,9 @@
     },
     {
       "path": "docs/data.md",
-      "bytes": 7015,
-      "sha256": "13a7962217911d642313d1e5af535ae5437d8e7ae5de453dac184bb5041cdb2b",
-      "git_blob_sha1": "6f719e2f7df2a3a8e6a2c13228a141ea62261f6b",
+      "bytes": 7466,
+      "sha256": "e22bb480973aa2c841dc17108510a6477afc4bf46bba3ed5abebe7e3ac49c53b",
+      "git_blob_sha1": "0f1282394de112d4a37b54aebb1d1d624d157e5d",
       "mode": "100644"
     },
     {
@@ -1091,6 +1091,13 @@
       "bytes": 1458,
       "sha256": "73d0fc3b41e0157499330adbf13efc6a60596a026c93bae8a63b7229348b2aca",
       "git_blob_sha1": "fe0c4884d3d0a69a21148c16ef3cb3f31eda542c",
+      "mode": "100644"
+    },
+    {
+      "path": "tools/export_query_index.py",
+      "bytes": 2991,
+      "sha256": "15595fd2830236e4ff3f336eefaede0cce82d373b71c00b4282e0f14f3824a3e",
+      "git_blob_sha1": "a062b3dadf0ea513c558b9a798ff33fdb40c75d7",
       "mode": "100644"
     },
     {

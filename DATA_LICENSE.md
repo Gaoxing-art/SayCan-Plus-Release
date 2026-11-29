@@ -6,7 +6,7 @@ These component-specific terms apply to the dataset at [520zzm/IntentVideo](http
 
 Copyright © 2026 SayCan+ contributors. The project-authored IntentVideo annotations and metadata are licensed under **[Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/)**. See [LICENSE-ANNOTATIONS](LICENSE-ANNOTATIONS) for the scope and attribution notice, and the [full legal terms](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en).
 
-The grant covers the contributors’ own rights in intention queries, state labels, reasons, bounding boxes, trajectories, annotation-source records and project-authored metadata in `annotations/`, `data_meta/`, `annotation_provenance/`, `labels.json`, `tasks.json`, `queries.csv`, `videos.csv`, `id_mapping.json` and `paper_examples.json`. Sharing and adaptation are permitted for noncommercial purposes under the license, with attribution, a license link and an indication of modifications.
+The grant covers the contributors’ own rights in intention queries, state labels, reasons, bounding boxes, trajectories, annotation-source records and project-authored metadata in `query_index/`, `annotations/`, `data_meta/`, `annotation_provenance/`, `labels.json`, `tasks.json`, `queries.csv`, `videos.csv`, `id_mapping.json` and `paper_examples.json`. Sharing and adaptation are permitted for noncommercial purposes under the license, with attribution, a license link and an indication of modifications.
 
 This grant does not relicense upstream videos, extracted video frames or inherited third-party material. Those materials retain their applicable source terms. The source-video access and redistribution requirements below remain separate from the annotation license.
 

@@ -2,7 +2,7 @@
 
 **Equip Your Buddy Assistant with Human Commonsense and Social Knowledge**
 
-[Method](docs/method.md) · [Paper results](docs/historical_results.md) · [IntentVideo on Hugging Face](https://huggingface.co/datasets/520zzm/IntentVideo) · [Quickstart](docs/quickstart.md)
+[Method](docs/method.md) · [Paper results](docs/historical_results.md) · [IntentVideo on Hugging Face](https://huggingface.co/datasets/520zzm/IntentVideo) · [Browse the queries](https://huggingface.co/datasets/520zzm/IntentVideo/viewer/default/train) · [Quickstart](docs/quickstart.md)
 
 Given an intention and recent first-person video, which object can the assistant use, and which frame shows it in the relevant state? **IntentVideo** asks this question for three states. **SayCan+** uses a temporal adapter to choose an evidence frame and a spatial adapter to name and locate an object in that frame.
 
