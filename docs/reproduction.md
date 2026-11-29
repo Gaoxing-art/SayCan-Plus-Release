@@ -42,27 +42,29 @@ The pipeline uses the complete benchmark and keeps every query admitted by diffi
 
 ## Small hardware acceptance run
 
-The pinned IntentVideo dataset supplies four Train videos (70, 73, 82, 119), three Test videos (37, 52, 60), their annotations, and eight Image-SFT records referencing three images in `smoke/a100-7/`. The cache includes original training frames and a previously reviewed edit. Its README records the component sources and applicable terms. The recipe uses the Human training configuration and skips all augmentation model/API calls. The official 8B backbone is the only pretrained model needed for this run.
-
-Start in a new work directory, follow the [dataset access instructions](quickstart.md#download-and-verify-the-benchmark-metadata), and set up the CPU, SFT and GRPO interpreters described in the [installation guide](models.md). Set `SAYCAN_WORK`, `SAYCAN_CPU`, `SAYCAN_SFT`, `SAYCAN_GRPO` and `SAYCAN_MODEL` to reader-owned paths. The model directory must contain the pinned Qwen3-VL-8B-Thinking snapshot from [the model list](models.md). With the dependencies installed, run from the repository root:
+The following Bash commands check reconstruction on four training videos and three test videos. They use Python 3.11 and the [CPU environment](quickstart.md#1-inspect-the-benchmark-on-cpu). The inputs come from the public benchmark. The builder samples the videos, selects frame and box supervision from the source annotations, and decodes frames locally.
 
 ```bash
-"$SAYCAN_CPU" tools/download_dataset.py --destination "$SAYCAN_WORK/intentvideo" --include-smoke-cache
-"$SAYCAN_CPU" tools/release_assets.py --group runtime --destination "$SAYCAN_WORK/assets"
-export PYTHONPATH="$SAYCAN_WORK/assets/vendor/LLaMA-Factory/src"
-export PATH="$(dirname "$SAYCAN_GRPO"):${CUDA_HOME:-/usr/local/cuda}/bin:$PATH"
-export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
-# Tested on a container with 960 GiB of RAM and 10 GiB of shared memory.
-export RAY_DEFAULT_OBJECT_STORE_MEMORY_PROPORTION=0.004 RAY_worker_register_timeout_seconds=600
-
-"$SAYCAN_CPU" tools/run_a100_smoke.py \
-  --dataset "$SAYCAN_WORK/intentvideo" --assets "$SAYCAN_WORK/assets" \
-  --model "$SAYCAN_MODEL" --sft-python "$SAYCAN_SFT" --grpo-python "$SAYCAN_GRPO" \
-  --output "$SAYCAN_WORK/smoke" --execute
+tasks=(37 52 60 70 73 82 119)
+dataset="$SAYCAN_WORK/seven-data"
+build="$SAYCAN_WORK/seven-build"
+"$SAYCAN_CPU" tools/download_dataset.py --task-ids "${tasks[@]}" --include-videos --destination "$dataset"
+"$SAYCAN_CPU" tools/build_benchmark_inputs.py --mode build --splits train test \
+  --task-ids "${tasks[@]}" --benchmark-root "$dataset" --output "$build"
+"$SAYCAN_CPU" tools/build_benchmark_inputs.py --mode materialize --videos-root "$dataset" --output "$build"
+"$SAYCAN_CPU" tools/build_benchmark_inputs.py --mode verify --output "$build"
 ```
 
-Omit `--execute` for a verified plan. Each invocation checks the dataset checksum manifest, the seven videos and the cached supervision before planning or training. The pipeline regenerates frames and Frame-SFT labels, trains both adapters, profiles the new temporal adapter on one GPU, and selects training windows. It performs one eight-GPU ReFiD-GRPO update with eight distinct windows and four rollouts per window, reloads the checkpoint, then infers and scores all 24 positive Test slots. SFT uses eight GPUs. Inference uses the configured eight GPUs with three workers per card. Preparation and scoring run on CPU. Scores and admissions can vary with the hardware and software stack. The committed checkpoint, predictions and scores are under `$SAYCAN_WORK/smoke/human/`. The stage journal is `$SAYCAN_WORK/smoke/pipeline.json`.
+Expected counts are **994 decoded frames**, **41 training frame targets** and **24 positive test slots**. The CPU check ends here.
+
+To train on the same seven tasks, complete the [full training setup](quickstart.md#4-train-a-new-saycan-model), set the local pipeline configuration’s `dataset` to the absolute path of `seven-data`, and request a one-update plan:
+
+```bash
+"$SAYCAN_CPU" tools/run_pipeline.py --config "$SAYCAN_WORK/configs/pipeline.json" \
+  --task-ids "${tasks[@]}" --verifier human --grpo-steps 1 --output "$SAYCAN_WORK/seven-run"
+```
+
+Adding `--execute` starts fresh naming, augmentation and training. This route needs model weights, configured API access and [new Human State-Verify decisions](quickstart.md#continue-a-human-run). Difficulty screening must admit enough windows for a GRPO update.
 
 ## Equivalent stage commands
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.download_dataset import SMOKE_LABELS, SMOKE_TASK_IDS, download
+from tools.download_dataset import download
 
 
 class DatasetDownload(unittest.TestCase):
@@ -60,36 +60,14 @@ class DatasetDownload(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Unknown task'):
             download(self.config, self.destination, task_ids=[2], verify_only=True)
 
-    def test_smoke_bundle_selects_its_seven_videos_and_checks_the_cache(self):
-        tasks, origins = [], []
-        for tid in SMOKE_TASK_IDS:
-            train = tid in (70, 73, 82, 119)
-            row = dict(task_id=tid, split='train' if train else 'test',
-                       annotation_path=f'annotations/{tid}.json', data_meta_path=f'data_meta/{tid}.json',
-                       video_path=f'videos/{tid}.mp4')
-            tasks.append(row)
-            for key in ('annotation_path', 'data_meta_path', 'video_path'):
-                self.files[row[key]] = b'fixture'
-            if train:
-                origins.append(dict(task_id=tid, path=f'{tid}.json'))
-                self.files[f'annotation_provenance/{tid}.json'] = b'fixture'
-        self.files['tasks.json'] = json.dumps(tasks).encode()
-        self.files['annotation_provenance/manifest.json'] = json.dumps({'tasks': origins}).encode()
-        self.files[SMOKE_LABELS] = b'[]'
-        image = 'smoke/a100-7/image_cache/example.png'
-        self.files[image] = b'cached pixels'
+    def test_source_download_omits_optional_media_from_older_snapshots(self):
+        legacy = 'smoke/fixture/example.png'
+        self.files[legacy] = b'fixture'
         self.pin()
-        download(self.config, self.destination, fetcher=self.fetch)
-        self.assertFalse((self.destination / image).exists())
-        receipt = download(self.config, self.destination, include_smoke_cache=True, fetcher=self.fetch)
-        self.assertEqual(receipt['task_ids'], list(SMOKE_TASK_IDS))
-        self.assertTrue((self.destination / image).is_file())
-        self.assertFalse((self.destination / 'videos/example.mp4').exists())
-        with self.assertRaisesRegex(ValueError, 'exactly the seven'):
-            download(self.config, self.destination, include_smoke_cache=True, task_ids=[70])
-        (self.destination / image).write_bytes(b'changed')
-        with self.assertRaisesRegex(ValueError, 'Existing dataset file differs'):
-            download(self.config, self.destination, include_smoke_cache=True, verify_only=True)
+        download(self.config, self.destination, include_videos=True, fetcher=self.fetch)
+        self.assertTrue((self.destination / 'videos/example.mp4').is_file())
+        self.assertFalse((self.destination / legacy).exists())
+        self.assertFalse(any(legacy in names for names in self.calls))
 
     def test_interrupted_download_resumes_only_missing_files(self):
         def interrupt(config, root, names):

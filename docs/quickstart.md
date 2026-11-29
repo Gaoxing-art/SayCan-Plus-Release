@@ -2,7 +2,7 @@
 
 Run commands from the **SayCan-Plus-Release repository root**. Use Python **3.11** for the CPU examples. Python 3.10 cannot run the asset verifier, which uses `hashlib.file_digest`.
 
-The examples store downloaded data and generated outputs outside the checkout. Choose a new output directory when changing an experiment. The [small hardware acceptance run](reproduction.md#small-hardware-acceptance-run) downloads the seven videos and matching image-label cache from HF, then trains and scores without API credentials. Fresh generation also needs working provider endpoints. The current release defaults to 8 × A100 80GB for training and three inference workers per GPU; see the [central parameter table](reproduction.md#reference-hardware-and-final-run-settings).
+The examples store downloaded data and generated outputs outside the checkout. Choose a new output directory when changing an experiment. The [seven-video example](reproduction.md#small-hardware-acceptance-run) rebuilds frame targets locally on CPU. Fresh image augmentation requires configured provider endpoints. The current release defaults to 8 × A100 80GB for training and three inference workers per GPU; see the [central parameter table](reproduction.md#reference-hardware-and-final-run-settings).
 
 ## 1. Inspect the benchmark on CPU
 

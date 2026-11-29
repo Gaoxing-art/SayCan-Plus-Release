@@ -6,9 +6,6 @@ from pathlib import Path, PurePosixPath
 import re
 
 REPO = Path(__file__).resolve().parents[1]
-SMOKE_TASK_IDS = (37, 52, 60, 70, 73, 82, 119)
-SMOKE_PREFIX = 'smoke/a100-7/'
-SMOKE_LABELS = SMOKE_PREFIX + 'image_labels.json'
 
 
 def sha(path):
@@ -69,12 +66,7 @@ def verify_files(config, root, entries, verify_only, fetcher):
 
 
 def download(config_path, destination, *, include_videos=False, task_ids=None,
-             include_smoke_cache=False, verify_only=False, fetcher=fetch):
-    if include_smoke_cache:
-        if task_ids is not None and sorted(task_ids) != list(SMOKE_TASK_IDS):
-            raise ValueError('The A100 smoke cache requires exactly the seven smoke tasks')
-        task_ids = list(SMOKE_TASK_IDS)
-        include_videos = True
+             verify_only=False, fetcher=fetch):
     config = load_config(config_path)
     root = Path(destination).resolve()
     manifest_path = target(root, 'checksums.json')
@@ -116,10 +108,6 @@ def download(config_path, destination, *, include_videos=False, task_ids=None,
         provenance = json.loads((root / indexes[1]).read_text())
         histories = {row['task_id']: row['path'] for row in provenance['tasks']}
         names = set(required)
-        if include_smoke_cache:
-            if SMOKE_LABELS not in files:
-                raise ValueError('The pinned dataset lacks the A100 smoke image labels')
-            names.update(name for name in files if name.startswith(SMOKE_PREFIX))
         for tid in task_ids:
             row = lookup[tid]
             names.update([row['annotation_path'], row['data_meta_path']])
@@ -133,7 +121,7 @@ def download(config_path, destination, *, include_videos=False, task_ids=None,
     downloaded += verify_files(config, root, selected, verify_only, fetcher)
     return dict(status='VERIFIED', repo_id=config['repo_id'], revision=config['revision'],
                 root=str(root), files=len(selected) + 1, downloaded_files=downloaded,
-                includes_videos=include_videos, includes_smoke_cache=include_smoke_cache, **({'task_ids': sorted(task_ids)} if task_ids is not None else {}),
+                includes_videos=include_videos, **({'task_ids': sorted(task_ids)} if task_ids is not None else {}),
                 bytes=sum(x['bytes'] for x in selected.values()))
 
 
@@ -142,11 +130,9 @@ if __name__ == '__main__':
     parser.add_argument('--config', type=Path, default=REPO/'configs/dataset.json')
     parser.add_argument('--destination', type=Path, required=True)
     parser.add_argument('--include-videos', action='store_true', help='Also download all 832 videos (54.42 GiB)')
-    parser.add_argument('--include-smoke-cache', action='store_true',
-                        help='Download the seven acceptance videos, matching annotations, labels and images')
     parser.add_argument('--task-ids', type=int, nargs='+', help='Download only the source files for these tasks')
     parser.add_argument('--verify-only', action='store_true', help='Verify local files without network access')
     args = parser.parse_args()
     print(json.dumps(download(args.config, args.destination, include_videos=args.include_videos,
-                              task_ids=args.task_ids, include_smoke_cache=args.include_smoke_cache,
+                              task_ids=args.task_ids,
                               verify_only=args.verify_only), indent=2))

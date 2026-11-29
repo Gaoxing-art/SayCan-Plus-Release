@@ -13,7 +13,6 @@ Given an intention and recent first-person video, which object can the assistant
 | Goal | What you need | First step |
 |---|---|---|
 | Inspect annotations and rebuild model inputs | Python 3.11 and benchmark metadata | [CPU quickstart](docs/quickstart.md#1-inspect-the-benchmark-on-cpu) |
-| Test training through scoring on seven videos | 8 × A100 80 GB, the pinned 8B backbone and the small image-label cache. No paid API calls. | [Seven-video recipe](docs/reproduction.md#small-hardware-acceptance-run) |
 | Train a new model following the paper | Full benchmark, model downloads, augmentation API access, GPUs and a reviewer for Human State-Verify | [Training walkthrough](docs/quickstart.md#4-train-a-new-saycan-model) |
 | Run inference and score predictions | A matched pair of trained adapters and reconstructed test inputs | [Inference and scoring](docs/quickstart.md#5-run-your-completed-dual-adapter-model) · [Move a model to another machine](docs/portable_inference.md) |
 
@@ -52,9 +51,9 @@ The last command reports `VERIFIED`. For all splits, follow the [CPU quickstart]
 | Actionable | Reasonable preparation would make it usable. |
 | Infeasible | Physical or social constraints prevent its intended use. |
 
-## What the seven-video run verifies
+## Training inputs
 
-Four training videos and three test videos exercise both SFT stages, ReFiD-GRPO, dual-adapter inference and scoring. The run reuses eight image-supervision records for three images. It rebuilds frame targets from benchmark annotations. The eight-A100 check decoded 994 frames, generated 41 Frame-SFT records, performed one GRPO update and scored all 24 positive test slots. [Inputs, commands and expected outputs](docs/reproduction.md#small-hardware-acceptance-run)
+The frame selector uses the benchmark annotations and a configurable seed to reconstruct supervision. You can [check the reconstruction on seven videos](docs/reproduction.md#small-hardware-acceptance-run) before training.
 
 The full training recipe generates its own object names and edited images. A reviewer supplies fresh decisions at Human State-Verify. The paper-trained adapters and per-slot predictions are outside this release. [Augmentation procedure](docs/fresh_augmentation.md) · [Model revisions](docs/models.md) · [Training settings](docs/reproduction.md#reference-hardware-and-final-run-settings)
 
