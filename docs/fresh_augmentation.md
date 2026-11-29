@@ -1,6 +1,6 @@
 # A common augmentation pipeline with alternative State-Verify choices
 
-All configurations follow Figure 5 of the [submitted paper](../papers/SayCan-Plus.pdf) and Section C.1 of the [supplementary material](../papers/520.pdf). **Only State-Verify changes**: Human, Claude Opus 5.5, Kimi-K3 or Gemini-4-Argon. Preparation, screening and candidate evidence are identical before that stage; the processing procedure afterward is the same for every configuration.
+All configurations follow Figure 5 of the SayCan+ paper and Section C.1 of its supplementary material. **Only State-Verify changes**: Human, Claude Opus 5.5, Kimi-K3 or Gemini-4-Argon. Preparation, screening and candidate evidence are identical before that stage; the processing procedure afterward is the same for every configuration.
 
 ## 1. Original evidence and Gemini-4-Argon Reason Filter
 

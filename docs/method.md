@@ -1,6 +1,6 @@
 # SayCan+ method
 
-SayCan+ connects two decisions in state-aware visual intention grounding. The temporal adapter selects an observation that still shows the requested state. The spatial adapter identifies a qualifying object and returns its bounding box in that frame. Both use Qwen3-VL-8B-Thinking with LoRA. [Main paper, Sections 4 and 5.1](../papers/SayCan-Plus.pdf)
+SayCan+ connects two decisions in state-aware visual intention grounding. The temporal adapter selects an observation that still shows the requested state. The spatial adapter identifies a qualifying object and returns its bounding box in that frame. Both use Qwen3-VL-8B-Thinking with LoRA (Main paper, Sections 4 and 5.1).
 
 ## Learn to distinguish availability in one scene
 
@@ -12,7 +12,7 @@ FLUX inserts the verified donor while preserving the original Ready target and t
 
 Initialize the temporal adapter from the trained spatial checkpoint and keep a fixed copy of the spatial adapter for grounding. First supervise frame selection on the original video windows. Then apply repair-guided Frame-ID GRPO (ReFiD-GRPO). A prediction earns a reward of one when its frame is among the supplied observations with valid ground-truth boxes for that intention and state.
 
-For a well-formed but incorrect selection, temporarily remove that frame and let the same policy try again. Keep a correction only if ground truth verifies the newly selected frame. Deduplicate successful alternatives for each window and train on their answer tokens using the **complete original history**, including the original distractor. The paper adds this repair loss to the original GRPO objective with coefficient 0.02. The original group rewards and advantages are computed from the original rollouts. [Main paper, Section 4.2.2 and Figure 5](../papers/SayCan-Plus.pdf)
+For a well-formed but incorrect selection, temporarily remove that frame and let the same policy try again. Keep a correction only if ground truth verifies the newly selected frame. Deduplicate successful alternatives for each window and train on their answer tokens using the **complete original history**, including the original distractor. The paper adds this repair loss to the original GRPO objective with coefficient 0.02. The original group rewards and advantages are computed from the original rollouts (Main paper, Section 4.2.2 and Figure 5).
 
 ## Inference and scoring
 

@@ -1,6 +1,6 @@
 # IntentVideo paper results
 
-**SayCan+ reaches 35.61% macro mIoU** on the paper’s Separate protocol, which requests one availability state at a time. The evaluation covers 1,040 queries from 208 test videos. All 1,151 positive query–state slots remain in the denominator, including 34 with no valid evidence in the sampled history. Macro mIoU weights the three states equally. Micro mIoU averages over slots. [Main paper, Section 5.1](../papers/SayCan-Plus.pdf)
+**SayCan+ reaches 35.61% macro mIoU** on the paper’s Separate protocol, which requests one availability state at a time. The evaluation covers 1,040 queries from 208 test videos. All 1,151 positive query–state slots remain in the denominator, including 34 with no valid evidence in the sampled history. Macro mIoU weights the three states equally. Micro mIoU averages over slots (Main paper, Section 5.1).
 
 ## Main paper results
 
@@ -12,11 +12,11 @@ Table 3 compares staged training on the same backbone. The main augmentation con
 | SFT + augmentation | 36.26 | 33.15 | 35.21 | 35.29 | 34.87 | +3.21 pp |
 | SayCan+ | 37.00 | 35.60 | 34.24 | 36.19 | **35.61** | **+3.95 pp** |
 
-With identical frame predictions, augmentation improved macro mIoU by 2.36 points using Base SFT frames and by 2.74 points using augmented SFT frames (Table 4). With the augmented spatial adapter fixed, standard GRPO reached 34.41% macro mIoU and ReFiD-GRPO reached 35.61%. Relative to augmented SFT, ReFiD-GRPO increased valid frame selection (FrameHit) from 69.68% to 72.20%. These are single-run training comparisons. [Main paper, Tables 3–5](../papers/SayCan-Plus.pdf)
+With identical frame predictions, augmentation improved macro mIoU by 2.36 points using Base SFT frames and by 2.74 points using augmented SFT frames (Table 4). With the augmented spatial adapter fixed, standard GRPO reached 34.41% macro mIoU and ReFiD-GRPO reached 35.61%. Relative to augmented SFT, ReFiD-GRPO increased valid frame selection (FrameHit) from 69.68% to 72.20%. These are single-run training comparisons (Main paper, Tables 3–5).
 
 ## Supplementary Table S3
 
-The supplement compares alternative reviewers at State-Verify. All variants use the same candidate evidence before verification and the same downstream editing and review procedure. Each variant produces its own accepted images, so the scores reflect differences in both the retained data and the verifier’s decisions. [Supplement, Section C.1 and Table S3](../papers/520.pdf)
+The supplement compares alternative reviewers at State-Verify. All variants use the same candidate evidence before verification and the same downstream editing and review procedure. Each variant produces its own accepted images, so the scores reflect differences in both the retained data and the verifier’s decisions (Supplement, Section C.1 and Table S3).
 
 | State-Verify | Matched SFT macro mIoU (%) | SFT + ReFiD-GRPO macro mIoU (%) |
 |---|---:|---:|

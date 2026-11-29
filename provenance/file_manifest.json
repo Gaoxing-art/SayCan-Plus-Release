@@ -17,9 +17,9 @@
     },
     {
       "path": "DATA_LICENSE.md",
-      "bytes": 7085,
-      "sha256": "ace4ab90b51caccddc8359fb3009b1170960cbc287e3818f8b0dd9f7d617f82d",
-      "git_blob_sha1": "446e5322c57f31686de903dc32b92c6aa992b14a",
+      "bytes": 7185,
+      "sha256": "ad2b9fa49e599f7785a44abb2d62ad4589b8deef7bcb39d5044c7cf9cd856a9c",
+      "git_blob_sha1": "7f9aee7ce5e2bae609523d3370a439d43b41ee05",
       "mode": "100644"
     },
     {
@@ -45,9 +45,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 5298,
-      "sha256": "c89e56018910c2aa928795ce74b187b897ffaab1319c451c516be84ef33eac31",
-      "git_blob_sha1": "aea61802349ce93bce85e4a4584df4e007dc43b9",
+      "bytes": 5264,
+      "sha256": "e4ee0810c7d1025072d1cbb299c4692f9ef5cdb1742f77f23841839d1cb2f17d",
+      "git_blob_sha1": "0fae9948ad942a66a355246f12c9a0f4965d10ce",
       "mode": "100644"
     },
     {
@@ -81,8 +81,8 @@
     {
       "path": "configs/dataset.json",
       "bytes": 186,
-      "sha256": "ac26cfe25d343595dea665152d7665326300e324b8be505aeafe80b04a27ceaa",
-      "git_blob_sha1": "fec5c65e3a047b9f55fcee410308112b055f8c23",
+      "sha256": "8667dbba4ac348b4961d9165d39b83e0a95be9f9ac673b9566ef3548fdc936a8",
+      "git_blob_sha1": "9048cfa6e9ae4eb307db4df27bc0b3e2922da0e4",
       "mode": "100644"
     },
     {
@@ -717,16 +717,16 @@
     },
     {
       "path": "docs/fresh_augmentation.md",
-      "bytes": 8375,
-      "sha256": "048e5e495ce8538a70c2dc1d81a6fb0689967ef9d057197d59a346291fca71fb",
-      "git_blob_sha1": "10f6f461a91f5cd813046f0a98cd89a3e8eb5626",
+      "bytes": 8323,
+      "sha256": "c8c66272c63e5886bec47f3732d0c99032d41ae41490ea5ee84a1c69f335d212",
+      "git_blob_sha1": "feed0d53354c295fca4cc056eeadea1a0efd70a4",
       "mode": "100644"
     },
     {
       "path": "docs/historical_results.md",
-      "bytes": 2190,
-      "sha256": "efaa02fed74fa443f283ed0a845fa6fa49d34e40e92a6969b16d60938448b4c7",
-      "git_blob_sha1": "760be794ce66736157f284c7f90c16245fd1136f",
+      "bytes": 2117,
+      "sha256": "9e2e0c7e059aee242eb50b2e3b8721892d7a6350dae6206ba5b5dd1bc374341e",
+      "git_blob_sha1": "e05dec59d253e7c25afbd25571423ec5dd2a012b",
       "mode": "100644"
     },
     {
@@ -738,9 +738,9 @@
     },
     {
       "path": "docs/method.md",
-      "bytes": 3119,
-      "sha256": "7481ad900354fb509af5f49a73b070649441a1d5fd088ad2e1e3aafdd244a632",
-      "git_blob_sha1": "a939af32cc6bb28d5fb380e461e78a38b45e1ddc",
+      "bytes": 3065,
+      "sha256": "3cdb1437c3ab47f8cd8cf35d917fb8b0e97c0f02e87e3f13b634967b6ee3c160",
+      "git_blob_sha1": "94fbd0f750c187244c4653540cd899a3abc4055a",
       "mode": "100644"
     },
     {
@@ -769,20 +769,6 @@
       "bytes": 19623,
       "sha256": "e0172c8f816206cdec4e34e8355a87e11a1e8ecf2350911a4280f192c15cb3e4",
       "git_blob_sha1": "c9932ab36f730e1cec0e89c32a80eebdb739af3d",
-      "mode": "100644"
-    },
-    {
-      "path": "papers/520.pdf",
-      "bytes": 14378468,
-      "sha256": "6abe9fd4d8bb1b0a64087a489c45a731ac3ad7c6d0ac9355be2cbb57e87e0284",
-      "git_blob_sha1": "fe2591feb39d1080df5cd32727acc97a945ff353",
-      "mode": "100644"
-    },
-    {
-      "path": "papers/SayCan-Plus.pdf",
-      "bytes": 13815875,
-      "sha256": "66dbfb43c20442db7bc4af60d47b7510cbc4cef426a4dc4182fd76b0c7cadf98",
-      "git_blob_sha1": "150eb1472f7d35b9f3aaf2332f7d1a97ce5f2f79",
       "mode": "100644"
     },
     {
