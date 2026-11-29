@@ -1,47 +1,73 @@
-# SayCan+: Equip Your Buddy Assistant with Human Commonsense and Social Knowledge
+# SayCan+
 
-To ground an intention in video, an assistant must decide which objects are usable and which earlier observations still show their current state. **IntentVideo** benchmarks these decisions in egocentric video. **SayCan+** selects an evidence frame, then names and locates an object in it.
+**Equip Your Buddy Assistant with Human Commonsense and Social Knowledge**
 
-[Paper](papers/SayCan-Plus.pdf) · [Supplement](papers/520.pdf) · [Dataset](https://huggingface.co/datasets/520zzm/IntentVideo) · [Running guide](docs/quickstart.md)
+[Paper (submission PDF)](papers/SayCan-Plus.pdf) · [Supplement](papers/520.pdf) · [IntentVideo on Hugging Face](https://huggingface.co/datasets/520zzm/IntentVideo) · [Quickstart](docs/quickstart.md)
 
-**To train the paper model**, start from the benchmark videos and annotations, run the augmentation APIs, and have a reviewer assess the newly selected candidates at Human State-Verify. The run creates its own accepted images and naming and grounding records. [Train a new SayCan+ model](docs/quickstart.md#4-train-a-new-saycan-model)
+Given an intention and recent first-person video, which object can the assistant use, and which frame shows it in the relevant state? **IntentVideo** asks this question for three states. **SayCan+** uses a temporal adapter to choose an evidence frame and a spatial adapter to name and locate an object in that frame. [Method](docs/method.md)
 
-**To test the training and evaluation setup**, the optional seven-video run uses a small image-supervision cache and exercises both SFT stages, one ReFiD-GRPO update, inference and scoring on eight A100s. The cache requires an authorized Hugging Face account. [Optional seven-video test](docs/reproduction.md#small-hardware-acceptance-run) · [Private replay cache](https://huggingface.co/datasets/520zzm/IntentVideo/tree/006bdc89de91300fcbdaaa23116c6e977a6ff1ae/smoke/a100-7)
+![IntentVideo examples showing when an object is Ready, Actionable or Infeasible for a given intention.](assets/intentvideo_teaser.png)
 
-<p align="center">
-  <img src="assets/intentvideo_teaser.png" alt="Examples of Ready, Actionable and Infeasible objects in IntentVideo." width="1000">
-</p>
+## Choose a starting point
+
+| Goal | What you need | First step |
+|---|---|---|
+| Inspect annotations and rebuild model inputs | Python 3.11 and benchmark metadata | [CPU quickstart](docs/quickstart.md#1-inspect-the-benchmark-on-cpu) |
+| Test training through scoring on seven videos | 8 × A100 80 GB, the pinned 8B backbone and the small image-label cache. No paid API calls. | [Seven-video recipe](docs/reproduction.md#small-hardware-acceptance-run) |
+| Train a new model following the paper | Full benchmark, model downloads, augmentation API access, GPUs and a reviewer for Human State-Verify | [Training walkthrough](docs/quickstart.md#4-train-a-new-saycan-model) |
+| Run inference and score predictions | A matched pair of trained adapters and reconstructed test inputs | [Inference and scoring](docs/quickstart.md#5-run-your-completed-dual-adapter-model) · [Move a model to another machine](docs/portable_inference.md) |
+
+### First check on CPU
+
+Run this from a shell with Git and Python 3.11. It verifies the bundled runtime sources and documentation links using only the standard library.
+
+```bash
+git clone https://github.com/Gaoxing-art/SayCan-Plus-Release.git
+cd SayCan-Plus-Release
+python3.11 tools/audit_release.py
+```
+
+Look for `"status": "PASS"`. To inspect real annotations, install the CPU dependencies and rebuild one training task in a new work directory. This example downloads only metadata and requires no GPU or account.
+
+```bash
+work="$(mktemp -d)"
+python3.11 -m venv "$work/venv"
+py="$work/venv/bin/python"
+"$py" -m pip install -r requirements-cpu.txt
+"$py" tools/download_dataset.py --task-ids 70 --destination "$work/data"
+"$py" tools/build_benchmark_inputs.py --mode build --splits train --task-ids 70 \
+  --benchmark-root "$work/data" --output "$work/build"
+"$py" tools/build_benchmark_inputs.py --mode verify --output "$work/build"
+```
+
+The last command reports `VERIFIED`. For all splits, follow the [CPU quickstart](docs/quickstart.md#download-and-verify-the-benchmark-metadata). The [dataset pin](configs/dataset.json) identifies the exact HF revision and checksum manifest.
 
 ## IntentVideo benchmark
 
-The benchmark contains 3,916 intention queries across 832 videos and 99.65 hours. For each query and requested state, a model selects a frame from the supplied history and predicts an object box. A frame is valid when it shows a qualifying object during its latest continuous episode in that state.
+**3,916 intention queries · 832 videos · 99.65 hours**. The split contains 416 training, 208 validation and 208 test videos. For each query, the model sees up to 32 frames from the preceding 135 seconds. It must choose a frame within the object's latest continuous episode in the requested state and predict its bounding box. [Data layout](docs/data.md) · [Annotation and prediction formats](docs/annotation-format.md)
 
-| Requested state | What makes an object qualify? |
+| Requested state | When does an object qualify? |
 |---|---|
 | Ready | It can fulfill the intention immediately. |
 | Actionable | Reasonable preparation would make it usable. |
 | Infeasible | Physical or social constraints prevent its intended use. |
 
-The split contains 416 training, 208 validation and 208 test videos. Use the pinned downloader for the videos, annotations and split metadata. [Data layout](docs/data.md) · [Annotation and prediction formats](docs/annotation-format.md) · [Dataset revision](configs/dataset.json)
+## What the seven-video run verifies
 
-## Run SayCan+
+Four training videos and three test videos exercise both SFT stages, ReFiD-GRPO, dual-adapter inference and scoring. The run reuses eight image-supervision records for three images. It rebuilds frame targets from benchmark annotations. The eight-A100 check decoded 994 frames, generated 41 Frame-SFT records, performed one GRPO update and scored all 24 positive test slots. [Inputs, commands and expected outputs](docs/reproduction.md#small-hardware-acceptance-run)
 
-Follow the running guide to download and verify the benchmark, install the training environments and model weights, and configure the augmentation API credentials. Run the following from the code checkout with those paths configured. Human State-Verify pauses for review. Import the decisions for this run and resume in the same output directory. [Environment and model setup](docs/quickstart.md#environments-and-model-weights) · [API configuration](docs/quickstart.md#configure-paths-and-providers) · [Human review steps](docs/quickstart.md#continue-a-human-run)
+The full training recipe generates its own object names and edited images. A reviewer supplies fresh decisions at Human State-Verify. The paper-trained adapters and per-slot predictions are outside this release. [Augmentation procedure](docs/fresh_augmentation.md) · [Model revisions](docs/models.md) · [Training settings](docs/reproduction.md#reference-hardware-and-final-run-settings)
 
-```bash
-"$SAYCAN_CPU" tools/run_pipeline.py \
-  --config "$SAYCAN_WORK/configs/pipeline.json" \
-  --output "$SAYCAN_WORK/run" --verifier human --execute
-```
+## Results reported in the paper
 
-The spatial adapter learns naming and grounding on original and augmented images. Its checkpoint initializes the temporal adapter, which learns frame selection on original videos and is refined with ReFiD-GRPO. At inference, the temporal adapter chooses a frame and the spatial adapter grounds the object in it. [Method](docs/method.md) · [Augmentation procedure](docs/fresh_augmentation.md) · [Training parameters](docs/reproduction.md#reference-hardware-and-final-run-settings)
+Table 3 evaluates **1,151 positive test query–state slots**. Macro mIoU weights Ready, Actionable and Infeasible equally. Micro mIoU averages over slots. [Paper results and evaluation protocol](docs/historical_results.md)
 
-## Evaluate on IntentVideo
+| Model | Macro mIoU (%) | Micro mIoU (%) |
+|---|---:|---:|
+| Base SFT | 31.67 | 32.46 |
+| SFT + augmentation | 34.87 | 35.29 |
+| SayCan+ | **35.61** | **36.19** |
 
-The paper evaluates one requested state at a time on 1,151 positive test slots. Macro mIoU gives equal weight to Ready, Actionable and Infeasible. SayCan+ reaches **35.61% macro mIoU**, compared with 31.67% for matched Base SFT. The largest gain is on Actionable objects, from 28.68% to 35.60% state mIoU. [Paper results](docs/historical_results.md)
+## License and attribution
 
-Use the reconstructed `inference/test_positive.json` as model input and `eval/test.json` as scoring ground truth. [Run an API baseline](docs/quickstart.md#3-evaluate-an-api-model) · [Run a trained SayCan+ model](docs/quickstart.md#5-run-your-completed-dual-adapter-model)
-
-## License
-
-Project code is licensed under MIT. Project-authored IntentVideo annotations and metadata are licensed under CC BY-NC 4.0. Videos and third-party materials retain their source terms. [Code license](LICENSE) · [Annotation license](LICENSE-ANNOTATIONS) · [Data terms and attribution](DATA_LICENSE.md) · [Third-party notices](NOTICE.md)
+Project-authored code is licensed under MIT. Project-authored IntentVideo annotations and metadata are licensed under CC BY-NC 4.0. Source videos, model weights and third-party code retain their respective terms. [Code license](LICENSE) · [Annotation license](LICENSE-ANNOTATIONS) · [Video terms and attribution](DATA_LICENSE.md) · [Third-party notices](NOTICE.md)

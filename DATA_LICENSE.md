@@ -1,6 +1,6 @@
 # IntentVideo data terms and source attribution
 
-These component-specific terms apply to the dataset at [520zzm/IntentVideo](https://huggingface.co/datasets/520zzm/IntentVideo). The MIT license in the [code repository](https://github.com/Gaoxing-art/SayCan-Plus/blob/main/LICENSE) covers project-authored code only. It does not relicense data, third-party code or model weights.
+These component-specific terms apply to the dataset at [520zzm/IntentVideo](https://huggingface.co/datasets/520zzm/IntentVideo). The MIT license in the [code repository](https://github.com/Gaoxing-art/SayCan-Plus-Release/blob/main/LICENSE) covers project-authored code only. It does not relicense data, third-party code or model weights.
 
 ## IntentVideo annotations and metadata
 
@@ -34,7 +34,7 @@ The maintainer identifies [Gong-Grant/hd-epic-videos-top5](https://huggingface.c
 
 The three identified mirrors and the sample/name matches document the available source evidence. A complete file-by-file record of original downloads and preprocessing remains unverified. Expiring signed URLs and account identifiers are not included here.
 
-No executed Ego4D license agreement or redistribution permission has been supplied by the dataset maintainer. Review and obtain the applicable agreement through the [official Ego4D access process](https://ego4d-data.org/docs/start-here/), and separately confirm permission for any intended redistribution of processed clips. Availability on an HF mirror is not an independent redistribution grant. This private repository does not assert public redistribution permission for Ego4D videos. Source access restrictions remain in force.
+The IntentVideo maintainer confirms permission to publicly distribute the 444 processed Ego4D clips in this dataset. This permission covers the maintainer’s distribution of these clips. Users remain responsible for the applicable Ego4D terms and for obtaining any permissions needed for their own redistribution. See the [official Ego4D access process](https://ego4d-data.org/docs/start-here/).
 
 ## Attribution
 
@@ -44,4 +44,4 @@ When using source clips, retain the source attribution and applicable license in
 - Damen et al., *Scaling Egocentric Vision: The EPIC-KITCHENS Dataset*, ECCV 2018, and *Rescaling Egocentric Vision: Collection, Pipeline and Challenges for EPIC-KITCHENS-100*, IJCV 2022, as appropriate to the source clips. [Official project and citations](https://epic-kitchens.github.io/2025).
 - Perrett et al., *HD-EPIC: A Highly-Detailed Egocentric Video Dataset*, CVPR 2025. [Official project and citation](https://hd-epic.github.io/site/).
 
-For the IntentVideo annotations and task, also reference the SayCan+ paper supplied in the [code repository](https://github.com/Gaoxing-art/SayCan-Plus). Attribution does not replace any required permission or license acceptance.
+For the IntentVideo annotations and task, also reference the SayCan+ paper supplied in the [code repository](https://github.com/Gaoxing-art/SayCan-Plus-Release). Attribution does not replace any required permission or license acceptance.

@@ -1,16 +1,16 @@
 # Run IntentVideo and SayCan+
 
-Run commands from the **SayCan-Plus repository root**. Use Python **3.11** for the CPU examples. Python 3.10 cannot run the asset verifier, which uses `hashlib.file_digest`.
+Run commands from the **SayCan-Plus-Release repository root**. Use Python **3.11** for the CPU examples. Python 3.10 cannot run the asset verifier, which uses `hashlib.file_digest`.
 
 The examples store downloaded data and generated outputs outside the checkout. Choose a new output directory when changing an experiment. The [small hardware acceptance run](reproduction.md#small-hardware-acceptance-run) downloads the seven videos and matching image-label cache from HF, then trains and scores without API credentials. Fresh generation also needs working provider endpoints. The current release defaults to 8 × A100 80GB for training and three inference workers per GPU; see the [central parameter table](reproduction.md#reference-hardware-and-final-run-settings).
 
 ## 1. Inspect the benchmark on CPU
 
-Download the current code snapshot with a shallow clone. Use an account with access while the repository is private:
+Clone the public release and create a Python environment for CPU tools.
 
 ```bash
-git clone --depth 1 git@github.com:Gaoxing-art/SayCan-Plus.git
-cd SayCan-Plus
+git clone --depth 1 https://github.com/Gaoxing-art/SayCan-Plus-Release.git
+cd SayCan-Plus-Release
 export SAYCAN_REPO="$PWD"
 export SAYCAN_WORK="$HOME/saycan-work"
 mkdir -p "$SAYCAN_WORK"
@@ -21,11 +21,10 @@ export SAYCAN_CPU="$SAYCAN_WORK/envs/cpu/bin/python"
 
 ### Download and verify the benchmark metadata
 
-The dataset has one layout on HF and on disk. Authenticate with your own authorized HF account while it is private:
+Download the public dataset without signing in. The downloader preserves its directory layout on disk.
 
 ```bash
 export PATH="$SAYCAN_WORK/envs/cpu/bin:$PATH"
-hf auth login
 "$SAYCAN_CPU" tools/download_dataset.py --destination "$SAYCAN_WORK/intentvideo"
 ```
 
@@ -291,7 +290,7 @@ Each review needs `reviewed: true`, `decision: "PASS"`, `"REJECT"` or `"UNCERTAI
 
 The sequence is raw build → frame decoding → augmentation → Image SFT → matched Frame SFT → difficulty profiling and selection → ReFiD-GRPO → inference → evaluation. Individual commands are documented in [stage-by-stage reproduction](reproduction.md).
 
-For the Gemini configuration, successful completion writes:
+For the default Human configuration, successful completion writes:
 
 ```text
 run/

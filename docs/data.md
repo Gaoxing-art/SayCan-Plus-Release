@@ -8,7 +8,7 @@ Download the [HF dataset](https://huggingface.co/datasets/520zzm/IntentVideo) wi
 
 `tasks.json` defines 416 Train, 208 Val and 208 Test videos. `queries.csv` supplies task/query/split/scene fields. `videos.csv` describes the 832 processed clips, totaling 58,433,397,025 bytes (54.4203 GiB). These data files are stored only on HF; GitHub contains the parser, reconstruction code, prompts and configuration. See [annotation format](annotation-format.md#ids-paths-and-colors) for IDs and schema.
 
-HF and local relative paths are identical. For example, `videos/ego4D/<name>.mp4` resolves under `/work/intentvideo/`, alongside `annotations/` and `tasks.json`. Add `--include-videos` to download the clips into that same root. File sizes and SHA-256 hashes are verified. Downloading the currently private dataset requires an authorized account; see [download instructions](quickstart.md#1-inspect-the-benchmark-on-cpu) and [data terms](../DATA_LICENSE.md).
+HF and local relative paths are identical. For example, `videos/ego4D/<name>.mp4` resolves under `/work/intentvideo/`, alongside `annotations/` and `tasks.json`. Add `--include-videos` to download the clips into that same root. File sizes and SHA-256 hashes are verified. The public dataset supports anonymous downloads. See [download instructions](quickstart.md#1-inspect-the-benchmark-on-cpu) and [data terms](../DATA_LICENSE.md).
 
 Use `--include-smoke-cache` to fetch the seven acceptance videos and their verified `smoke/a100-7/` supervision. Ordinary metadata and video downloads omit this optional cache. See the [seven-video run](reproduction.md#small-hardware-acceptance-run).
 

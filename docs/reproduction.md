@@ -42,9 +42,9 @@ The pipeline uses the complete benchmark and keeps every query admitted by diffi
 
 ## Small hardware acceptance run
 
-The pinned private IntentVideo dataset supplies four Train videos (70, 73, 82, 119), three Test videos (37, 52, 60), their annotations, and eight Image-SFT records referencing three images in `smoke/a100-7/`. The cache includes original training frames and a previously reviewed edit. Its README records the component sources and applicable terms. The recipe uses the Human training configuration and skips all augmentation model/API calls. The official 8B backbone is the only pretrained model needed for this run.
+The pinned IntentVideo dataset supplies four Train videos (70, 73, 82, 119), three Test videos (37, 52, 60), their annotations, and eight Image-SFT records referencing three images in `smoke/a100-7/`. The cache includes original training frames and a previously reviewed edit. Its README records the component sources and applicable terms. The recipe uses the Human training configuration and skips all augmentation model/API calls. The official 8B backbone is the only pretrained model needed for this run.
 
-Start in a new work directory, authenticate to both private repositories, and set up the CPU, SFT and GRPO interpreters described in the [installation guide](models.md). Set `SAYCAN_WORK`, `SAYCAN_CPU`, `SAYCAN_SFT`, `SAYCAN_GRPO` and `SAYCAN_MODEL` to reader-owned paths. The model directory must contain the pinned Qwen3-VL-8B-Thinking snapshot from [the model list](models.md). With the dependencies installed, run from the repository root:
+Start in a new work directory, follow the [dataset access instructions](quickstart.md#download-and-verify-the-benchmark-metadata), and set up the CPU, SFT and GRPO interpreters described in the [installation guide](models.md). Set `SAYCAN_WORK`, `SAYCAN_CPU`, `SAYCAN_SFT`, `SAYCAN_GRPO` and `SAYCAN_MODEL` to reader-owned paths. The model directory must contain the pinned Qwen3-VL-8B-Thinking snapshot from [the model list](models.md). With the dependencies installed, run from the repository root:
 
 ```bash
 "$SAYCAN_CPU" tools/download_dataset.py --destination "$SAYCAN_WORK/intentvideo" --include-smoke-cache
