@@ -26,12 +26,12 @@ The clean setup below uses Python 3.11 for CPU, naming, SAM, SFT and GRPO; use *
 
 | Environment | Repository requirements | Extra setup |
 |---|---|---|
-| CPU orchestration/data/tests | requirements-cpu.txt | CPU torch wheel for loss/fake-model tests |
-| Naming Qwen27B | requirements-naming.txt | Suitable GPU torch/torchvision |
-| SAM2 | requirements-generation-sam.txt | Local SAM checkpoint |
-| FLUX.2-dev | requirements-generation-flux.txt | Python 3.12; local complete diffusers model directory |
-| SFT / profiling / inference | requirements.txt | Install extracted vendor/LLaMA-Factory |
-| GRPO | requirements-grpo.txt | Install extracted vendor/EasyR1 |
+| CPU orchestration/data/tests | requirements.txt | CPU torch wheel for loss/fake-model tests |
+| Naming Qwen27B | requirements/naming.txt | Suitable GPU torch/torchvision |
+| SAM2 | requirements/sam.txt | Local SAM checkpoint |
+| FLUX.2-dev | requirements/flux.txt | Python 3.12; local complete diffusers model directory |
+| SFT / profiling / inference | requirements/sft.txt | Install extracted vendor/LLaMA-Factory |
+| GRPO | requirements/grpo.txt | Install extracted vendor/EasyR1 |
 
 After creating the environments in the [running guide](quickstart.md#environments-and-model-weights), use these commands from the repository root.
 
@@ -41,21 +41,21 @@ The GRPO stack builds FlashAttention and needs a compatible CUDA toolkit (`nvcc`
 
 ```bash
 "$SAYCAN_WORK/envs/naming/bin/python" -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
-"$SAYCAN_WORK/envs/naming/bin/python" -m pip install -r requirements-naming.txt
-"$SAYCAN_WORK/envs/sam/bin/python" -m pip install -r requirements-generation-sam.txt
-"$SAYCAN_WORK/envs/flux/bin/python" -m pip install -r requirements-generation-flux.txt
+"$SAYCAN_WORK/envs/naming/bin/python" -m pip install -r requirements/naming.txt
+"$SAYCAN_WORK/envs/sam/bin/python" -m pip install -r requirements/sam.txt
+"$SAYCAN_WORK/envs/flux/bin/python" -m pip install -r requirements/flux.txt
 "$SAYCAN_WORK/envs/sft/bin/python" -m pip install torch==2.11.0 torchvision==0.26.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 "$SAYCAN_WORK/envs/grpo/bin/python" -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 "$SAYCAN_WORK/envs/grpo/bin/python" -m pip install setuptools wheel packaging ninja
-"$SAYCAN_WORK/envs/grpo/bin/python" -m pip install --no-build-isolation -r requirements-grpo.txt
+"$SAYCAN_WORK/envs/grpo/bin/python" -m pip install --no-build-isolation -r requirements/grpo.txt
 ```
 
 Install the extracted vendors as shown in the [running guide](quickstart.md#environments-and-model-weights). For another work directory, the equivalent commands are:
 
 ```bash
 python tools/release_assets.py --group all --destination /work/saycan-assets
-/envs/sft/bin/python -m pip install -r requirements.txt -e /work/saycan-assets/vendor/LLaMA-Factory
-/envs/grpo/bin/python -m pip install -r requirements-grpo.txt
+/envs/sft/bin/python -m pip install -r requirements/sft.txt -e /work/saycan-assets/vendor/LLaMA-Factory
+/envs/grpo/bin/python -m pip install -r requirements/grpo.txt
 /envs/grpo/bin/python -m pip install --no-deps -e /work/saycan-assets/vendor/EasyR1
 ```
 

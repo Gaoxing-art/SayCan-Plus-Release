@@ -16,7 +16,7 @@ export SAYCAN_WORK="$HOME/saycan-work"
 mkdir -p "$SAYCAN_WORK"
 python3.11 -m venv "$SAYCAN_WORK/envs/cpu"
 export SAYCAN_CPU="$SAYCAN_WORK/envs/cpu/bin/python"
-"$SAYCAN_CPU" -m pip install -r requirements-cpu.txt
+"$SAYCAN_CPU" -m pip install -r requirements.txt
 ```
 
 ### Download and verify the benchmark metadata
@@ -93,7 +93,7 @@ Download videos into the same dataset root:
   --destination "$SAYCAN_WORK/intentvideo" --include-videos
 ```
 
-The downloader verifies every selected file against `checksums.json`. Interrupted downloads can use the same command again. Original video access and use terms remain applicable; see [data license and attribution](../DATA_LICENSE.md).
+The downloader verifies every selected file against `checksums.json`. Interrupted downloads can use the same command again. Original video access and use terms remain applicable; see [data license and attribution](../licenses/data.md).
 
 Set the root **containing** the `videos/` directory:
 
@@ -161,12 +161,12 @@ Keep the GPU environments separate. SFT and GRPO use different PyTorch/Transform
 
 | Environment | Requirements | Role |
 |---|---|---|
-| CPU | `requirements-cpu.txt` | Orchestration, labels, scoring |
-| Naming | `requirements-naming.txt` | Qwen3.5-27B naming |
-| SAM | `requirements-generation-sam.txt` | SAM2 foreground extraction |
-| FLUX | `requirements-generation-flux.txt` | Image editing |
-| SFT | `requirements.txt` + extracted LLaMA-Factory | SFT, profiling, inference |
-| GRPO | `requirements-grpo.txt` + extracted EasyR1 | RL training |
+| CPU | `requirements.txt` | Orchestration, labels, scoring |
+| Naming | `requirements/naming.txt` | Qwen3.5-27B naming |
+| SAM | `requirements/sam.txt` | SAM2 foreground extraction |
+| FLUX | `requirements/flux.txt` | Image editing |
+| SFT | `requirements/sft.txt` + extracted LLaMA-Factory | SFT, profiling, inference |
+| GRPO | `requirements/grpo.txt` + extracted EasyR1 | RL training |
 
 Create the GPU environments first (the CPU environment was created in Section 1). **FLUX requires Python 3.12** because its NumPy 2.5.2 dependency excludes Python 3.11:
 
@@ -183,9 +183,9 @@ Install the appropriate CUDA wheels and requirements in each environment followi
 "$SAYCAN_CPU" tools/release_assets.py --group runtime --destination "$SAYCAN_WORK/assets"
 export SAYCAN_SFT="$SAYCAN_WORK/envs/sft/bin/python"
 export SAYCAN_GRPO="$SAYCAN_WORK/envs/grpo/bin/python"
-"$SAYCAN_SFT" -m pip install -r requirements.txt -e "$SAYCAN_WORK/assets/vendor/LLaMA-Factory"
+"$SAYCAN_SFT" -m pip install -r requirements/sft.txt -e "$SAYCAN_WORK/assets/vendor/LLaMA-Factory"
 "$SAYCAN_SFT" -I -c 'from llamafactory.train.tuner import run_exp'
-"$SAYCAN_GRPO" -m pip install -r requirements-grpo.txt
+"$SAYCAN_GRPO" -m pip install -r requirements/grpo.txt
 "$SAYCAN_GRPO" -m pip install --no-deps -e "$SAYCAN_WORK/assets/vendor/EasyR1"
 ```
 

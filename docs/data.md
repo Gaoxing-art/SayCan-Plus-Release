@@ -1,5 +1,7 @@
 # IntentVideo inputs and regenerated supervision
 
+**Video frame rate: 6 fps.** Use the released processed clips: annotation frame numbers and timestamps refer to these versions. Model inputs sample up to 32 frames from this timeline.
+
 The benchmark's original annotations, schema and official split are scientific inputs. Generated training targets, object names, masks, model decisions and images are outputs. All State-Verify configurations follow the common construction pipeline described in [Augmentation](fresh_augmentation.md).
 
 ## Original inputs
@@ -10,7 +12,7 @@ The [HF Dataset Viewer](https://huggingface.co/datasets/520zzm/IntentVideo/viewe
 
 `tasks.json` defines 416 Train, 208 Val and 208 Test videos. `queries.csv` supplies task/query/split/scene fields. `videos.csv` describes the 832 processed clips, totaling 58,433,397,025 bytes (54.4203 GiB). These data files are stored only on HF; GitHub contains the parser, reconstruction code, prompts and configuration. See [annotation format](annotation-format.md#ids-paths-and-colors) for IDs and schema.
 
-HF and local relative paths are identical. For example, `videos/ego4D/<name>.mp4` resolves under `/work/intentvideo/`, alongside `annotations/` and `tasks.json`. Add `--include-videos` to download the clips into that same root. File sizes and SHA-256 hashes are verified. The public dataset supports anonymous downloads. See [download instructions](quickstart.md#1-inspect-the-benchmark-on-cpu) and [data terms](../DATA_LICENSE.md).
+HF and local relative paths are identical. For example, `videos/ego4D/<name>.mp4` resolves under `/work/intentvideo/`, alongside `annotations/` and `tasks.json`. Add `--include-videos` to download the clips into that same root. File sizes and SHA-256 hashes are verified. The public dataset supports anonymous downloads. See [download instructions](quickstart.md#1-inspect-the-benchmark-on-cpu) and [data terms](../licenses/data.md).
 
 Use `--task-ids` and `--include-videos` to download the original clips and source annotations for a subset. The builder chooses training frames and boxes locally. See the [seven-video example](reproduction.md#small-hardware-acceptance-run).
 

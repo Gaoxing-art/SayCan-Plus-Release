@@ -11,8 +11,10 @@ import tempfile
 REPO=Path(__file__).resolve().parents[1]
 
 
-# The benchmark teaser is the sole standalone paper image used by the README.
+# Exact paper figures authorized for the README; all other media stay excluded.
 DOCUMENTATION_IMAGES = {
+    'assets/intentvideo_construction.png': 'c06d718bfc93d8d006583ef79a871b826f0264cb1d783d48c28ed96f25420115',
+    'assets/saycan_method.png': '02c121771e28004e4d037e0f85f879f370b7b37c85d86475c03ef237166473e7',
     'assets/intentvideo_teaser.png': 'ca0bfd809468ee3aefc84bb2879d79692a5d096917f9bdce6e1535b3c5aa7a1a',
 }
 

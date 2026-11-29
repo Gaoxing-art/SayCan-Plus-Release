@@ -1,6 +1,0 @@
-# CPU data reconstruction, label export, contract tests and API orchestration.
-# Use Python 3.11 or newer. GPU stages use the separate environment files.
-numpy==1.26.4
-pillow==12.3.0
-opencv-python-headless==4.11.0.86
-huggingface_hub==2.5.0

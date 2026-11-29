@@ -169,7 +169,7 @@ A generic separate API baseline is available through tools/run_api_baseline.py w
 
 ## CPU validation
 
-Install requirements-cpu.txt and a CPU PyTorch wheel, then:
+Install requirements.txt and a CPU PyTorch wheel, then:
 
 ```bash
 python -m unittest discover -s tests -v
