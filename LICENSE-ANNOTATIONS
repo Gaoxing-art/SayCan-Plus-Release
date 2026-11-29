@@ -1,0 +1,41 @@
+IntentVideo annotation license
+
+Copyright (c) 2026 SayCan+ contributors.
+
+The project-authored IntentVideo annotation and metadata contributions are
+licensed under the Creative Commons Attribution-NonCommercial 4.0
+International License (CC BY-NC 4.0).
+
+License: https://creativecommons.org/licenses/by-nc/4.0/
+Full legal terms: https://creativecommons.org/licenses/by-nc/4.0/legalcode.en
+
+Scope
+
+This grant covers the contributors' own rights in intention queries, state
+labels, reasons, bounding boxes, trajectories, annotation-source records,
+and project-authored benchmark metadata in:
+
+  annotations/
+  data_meta/
+  annotation_provenance/
+  labels.json
+  tasks.json
+  queries.csv
+  videos.csv
+  id_mapping.json
+  paper_examples.json
+
+Videos, extracted video frames, inherited third-party material, third-party
+code and model weights are excluded from this grant and retain their
+applicable terms. See DATA_LICENSE.md for component-specific terms.
+Project-authored code is separately licensed under MIT.
+
+Attribution
+
+Attribute the licensed contributions to "IntentVideo — SayCan+ contributors",
+link to the dataset and this license, and identify your modifications.
+Use must comply with the full CC BY-NC 4.0 terms, including its noncommercial
+condition. No additional license conditions are imposed by this notice.
+
+Dataset: https://huggingface.co/datasets/520zzm/IntentVideo
+Code and paper: https://github.com/Gaoxing-art/SayCan-Plus

@@ -1,0 +1,20 @@
+{
+  "reference_hardware": "8 x NVIDIA A100 80GB",
+  "gpus": ["0", "1", "2", "3", "4", "5", "6", "7"],
+  "workers_per_gpu": 3,
+  "torch_seed": 20261004,
+  "generation": {
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "max_new_tokens": 1536,
+    "thinking_mode": "on",
+    "thinking_token_budget": 1024,
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "generation_seed": 0,
+    "image_min_pixels": 65536,
+    "image_max_pixels": 262144
+  }
+}

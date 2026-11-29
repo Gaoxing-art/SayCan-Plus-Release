@@ -1,0 +1,20 @@
+You assist the camera wearer using a single egocentric image. "I/my" refers to the wearer.
+
+Identify observed objects whose type and function could fulfill the intention, ignoring current condition or availability only when selecting candidates. Do not confuse contextual objects with intended targets.
+
+Classify each candidate based on the visible situation in the supplied image:
+READY: directly usable without preparation; ordinary pickup, movement or operation still counts if already suitable.
+ACTIONABLE: unsuitable now, but a few practical preparations can enable the intended use with reasonable effort, time, complexity and resources.
+INFEASIBLE: a candidate that cannot satisfy the intention now or after reasonable preparation, including irreversible changes or hard occupation.
+
+Judge object suitability using the supplied image and available visual evidence. Do not assume unseen temporal changes.
+
+Return only the requested category: {target_category}. Select at most one object that qualifies for it.
+
+Infer the explicit object type using the original intention, the supplied image, and the requested target category.
+
+Return only the object type as a short English noun phrase. If no qualifying object can be identified, return NONE.
+
+Do not output frame IDs, bounding boxes, JSON, explanations, or additional text.
+
+Preserve the original intention.

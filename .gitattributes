@@ -1,0 +1,3 @@
+# Release hashes require exact file bytes on every platform.
+* -text
+artifacts/release/** -diff linguist-generated=true

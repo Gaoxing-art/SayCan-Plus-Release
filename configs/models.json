@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "metadata_checked_date": "2026-11-27",
+  "models": {
+    "naming": {
+      "repo_id": "Qwen/Qwen3.5-27B",
+      "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+      "local_subdirectory": "Qwen3.5-27B",
+      "allow_patterns": [
+        "*.json",
+        "*.safetensors",
+        "*.txt",
+        "*.jinja",
+        "*.model",
+        "LICENSE*",
+        "README.md"
+      ],
+      "purpose": "Object naming from original GT box prompts"
+    },
+    "backbone": {
+      "repo_id": "Qwen/Qwen3-VL-8B-Thinking",
+      "revision": "92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b",
+      "local_subdirectory": "Qwen3-VL-8B-Thinking",
+      "allow_patterns": [
+        "*.json",
+        "*.safetensors",
+        "*.txt",
+        "*.jinja",
+        "*.model",
+        "LICENSE*",
+        "README.md"
+      ],
+      "purpose": "Dual SFT, new Train difficulty profiling, ReFiD-GRPO and inference"
+    },
+    "sam": {
+      "repo_id": "facebook/sam2.1-hiera-large",
+      "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+      "local_subdirectory": "sam2/checkpoint",
+      "allow_patterns": [
+        "*.json",
+        "*.safetensors",
+        "*.md",
+        "LICENSE*"
+      ],
+      "purpose": "Box-prompted original donor segmentation",
+      "license": "Apache-2.0"
+    },
+    "flux": {
+      "repo_id": "black-forest-labs/FLUX.2-dev",
+      "revision": "e8af80c9dd820ab07ee4171d024f03e5c4b3024b",
+      "local_subdirectory": "flux2/checkpoints",
+      "allow_patterns": [
+        "model_index.json",
+        "tokenizer/*",
+        "text_encoder/*",
+        "transformer/*",
+        "vae/*",
+        "scheduler/*",
+        "LICENSE.md",
+        "README.md"
+      ],
+      "purpose": "FLUX.2-dev local seam/shadow editing",
+      "gated": true,
+      "license": "FLUX Non-Commercial License v2.1",
+      "terms_url": "https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.md"
+    }
+  },
+  "weights_in_repository": false,
+  "official_targets_not_claimed_identical_to_author_historical_weights": true
+}

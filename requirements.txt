@@ -1,0 +1,15 @@
+# Observed training environment; see docs/models.md before installing.
+# Install the matching CUDA build of torch using the official PyTorch channel.
+torch==2.11.0
+torchvision==0.26.0
+torchaudio==2.11.0
+transformers==5.8.0
+peft==0.18.1
+datasets==4.0.0
+accelerate==1.11.0
+safetensors==0.8.0
+PyYAML==6.0.3
+# The bundled LLaMA-Factory uses Gradio 5.x, whose Pillow upper bound is <12.
+Pillow==11.3.0
+# LLaMA-Factory source is supplied in the runtime pack; base commit ce9dc9e072f80fa3abe0989d4ab90da25f083438.
+# The historical training observation is separate from the 2026-11-26 NAS environment inventory.

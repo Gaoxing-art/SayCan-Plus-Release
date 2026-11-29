@@ -1,0 +1,27 @@
+{
+  "native_original_sha256": {
+    "rollout_budget.py": "640a5640d063da60f80b8eece15292d36a77edb20a9f57712a699241909effd4",
+    "pilot_common.py": "6358edf33011afcdd93ba61490522a2e6946c9ac135455b24f776afa2103f680",
+    "preflight_fingerprints.py": "da2f832323ab11248ad3ced1533a1917faba80478cc0f390d8dcc32767fe030f",
+    "protocol.py": "45c5602c826844997de61334bd28761f9fea4d1216855937478c758954a1720d",
+    "checkpoint_hooks.py": "35918e6e9f02dcdf18d84d3f67d8733839a03e83cfbccf8ba525bc664b9bc765",
+    "fp32_vllm_lora.py": "fecc023ff7ad14415796dacd15b5513c7877d57a4e12689138896a2638195e33",
+    "thinking_budget.py": "824dd5c6ec0533b95eed03439cdfc330fc35a30dddceccf796039be1cbc1a225",
+    "common.py": "6024ae20b13ad2bd9873d26f71ca7430a35ec7d8f1b35e2636aa25bcdc07b4da",
+    "runtime_init.py": "54a14978cabe0eb5d7ad53286d6be7a3cf2fee962639549758ea9a8254369943",
+    "correction_targets.py": "95744588f15faa3f1a49986bb3de1f5063b1f35df77a0c5164684010f4ca1fef",
+    "correction_losses.py": "21cd174c64afd33bf74eb6573c3dae5c8347e3b7833bfe77bcb13ba374aa29f0",
+    "trainer.py": "18646ead72136843c6055da3f06f179f5698ade1cf8a6f91a5c4ca7abef5334e",
+    "losses.py": "aa8c792f637df9bb8f75070786da81283eb7a51cd3b05c3e49c8300693c48d8c",
+    "joint_actor.py": "f5a4c01eea39769818ce2f37d26cf4916acaffd74942ba0f96742426a6edc41b",
+    "view_cache.py": "7cce80e6a7ac2ef32464e2b38bafd80f10cc2bbc4b7bf7188f96d215373c36fc",
+    "state_fingerprint.py": "52a0d7f65749cebc5804d7e7c5db0cfd6bb2e258258a7726a19148d44f067e60",
+    "policy_canary.py": "81152c78b95b5cb747a1f9a5782680977f138dc2bd16447507cc9853ad6ed1ec",
+    "frame_reward.py": "0d2163880dc7a93cc24b82fb2497404e1c34a8edeb3a97b49bcf2ba0f37960a7",
+    "direct_sft_policy.py": "ada4339eacf69eb3d76046fa89934810912c7dd78fd55ac3d2d3d1315b90786a",
+    "budget.py": "a30ae673d53e6431c00b84f2450ebf9782778f70969f84877a64800bbe23e4ec",
+    "correction_batches.py": "2d588c7a7db2ffda803b14c054c6063effefcb975e138a21170f6b4332fb4894",
+    "correction_tensors.py": "65f06d8404f8eec143ebc7eae1126eb88763e4684ccacdca579404ab13eefe0f",
+    "frame_runtime.py": "2f8e557c5ef359d38da5d27e764319fbd555f8f9f34e36244ce333afb46b8376"
+  }
+}

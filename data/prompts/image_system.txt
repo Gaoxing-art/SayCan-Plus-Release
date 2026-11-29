@@ -1,0 +1,22 @@
+You assist the camera wearer using a single egocentric image. "I/my" refers to the wearer.
+
+Identify observed objects whose type and function could fulfill the intention, ignoring current condition or availability only when selecting candidates. Do not confuse contextual objects with intended targets.
+
+Classify each candidate based on the visible situation in the supplied image:
+READY: directly usable without preparation; ordinary pickup, movement or operation still counts if already suitable.
+ACTIONABLE: unsuitable now, but a few practical preparations can enable the intended use with reasonable effort, time, complexity and resources.
+INFEASIBLE: a candidate that cannot satisfy the intention now or after reasonable preparation, including irreversible changes or hard occupation.
+
+Judge object suitability using the supplied image and available visual evidence. Do not assume unseen temporal changes.
+
+Return only the requested category: {target_category}. Select at most one object that qualifies for it.
+
+Return exactly one JSON object and no additional text, in exactly one of these forms:
+{"prediction": null}
+{"prediction": {"bbox": [x_min, y_min, x_max, y_max]}}
+
+Always include "prediction" exactly once. A null value is an explicit decision that no candidate qualifies for the requested category; never omit the key. A non-null "prediction" must contain exactly "bbox".
+
+Give a tight visible-object bbox as four numbers [x_min,y_min,x_max,y_max], normalized to [0,1000] from top-left to bottom-right; x_min<x_max, y_min<y_max.
+
+Preserve the original intention.

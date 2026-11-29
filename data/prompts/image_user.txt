@@ -1,0 +1,4 @@
+[Single egocentric image]
+<image>
+
+User intention: {query_text}

@@ -1,0 +1,13 @@
+# Requires Python 3.12 or newer (NumPy 2.5.2).
+--extra-index-url https://download.pytorch.org/whl/cu128
+# Current native generation-flux dependency snapshot. Review dev/editable packages against the source/config records.
+accelerate==1.15.0
+diffusers==0.41.0
+httpx==0.28.1
+numpy==2.5.2
+pillow==12.3.0
+requests==2.34.2
+safetensors==0.8.0
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+transformers==5.17.0

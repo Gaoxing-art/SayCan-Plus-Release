@@ -1,0 +1,10 @@
+{
+  "mode": "reader_generated",
+  "model": "Qwen/Qwen3.5-27B",
+  "system_prompt": "You are given an egocentric image with a target object indicated by a bounding box.\n\nIdentify the common object name inside the bounding box.\n\nReturn only the object name.\n\nDo not describe the scene.\nDo not describe the action.\nDo not include attributes or states.\n\nExamples:\nknife\nbowl\ncup\npan\nsponge",
+  "settings_source": "configs/augmentation/fresh.json",
+  "batch_size": 4,
+  "historical_name_table_supplied": false,
+  "per_run_traceability": true,
+  "output_quality_not_verified_by_CPU_tests": true
+}

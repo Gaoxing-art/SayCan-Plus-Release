@@ -1,0 +1,6 @@
+# Qwen naming Python stack, separate from SFT/GRPO. Install a matching GPU
+# PyTorch/torchvision pair first; see docs/models.md.
+transformers==5.17.0
+accelerate==1.15.0
+pillow==12.3.0
+safetensors==0.8.0

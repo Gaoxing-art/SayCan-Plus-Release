@@ -1,0 +1,7 @@
+The target object type identified in the preceding reasoning step is: {object_type}.
+
+Where can I locate {object_type} in the image?
+
+Ground this object type according to the original intention and requested target category.
+
+Return only the original prediction JSON.

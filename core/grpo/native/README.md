@@ -1,0 +1,1 @@
+Frozen scientific modules from the completed paper runs. Do not execute the old machine-specific launchers. Use `tools/train_grpo.py` to bind paths, freshly trained SFT2 parents and the modified EasyR1 backend. The complete source closure, controls and third-party licenses are in the sources asset pack.

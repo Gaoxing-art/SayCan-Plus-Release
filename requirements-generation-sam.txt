@@ -1,0 +1,13 @@
+--extra-index-url https://download.pytorch.org/whl/cu126
+# Current native generation-sam dependency snapshot. Review dev/editable packages against the source/config records.
+accelerate==1.15.0
+httpx==0.28.1
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+peft==0.21.0
+pillow==12.3.0
+requests==2.34.2
+safetensors==0.8.0
+torch==2.11.0+cu126
+torchvision==0.26.0+cu126
+transformers==5.17.0

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "active_verifiers": ["human"],
+  "only_state_verify_override": true,
+  "common": {
+    "model": "gemini-4-argon",
+    "base_url_env": "SAYCAN_API_BASE",
+    "api_key_env": "SAYCAN_API_KEY"
+  },
+  "state_verifiers": {
+    "gemini": {
+      "model": "gemini-4-argon",
+      "base_url_env": "SAYCAN_API_BASE",
+      "api_key_env": "SAYCAN_API_KEY"
+    },
+    "claude": {
+      "model": "claude-opus-5-5",
+      "base_url_env": "SAYCAN_API_BASE",
+      "api_key_env": "SAYCAN_API_KEY"
+    },
+    "kimi": {
+      "model": "kimi-k3",
+      "base_url_env": "SAYCAN_API_BASE",
+      "api_key_env": "SAYCAN_API_KEY"
+    }
+  },
+  "decoding": {
+    "temperature": 0,
+    "max_tokens": 8192
+  },
+  "seed": 20261102,
+  "pairing": {
+    "same_object_name": true,
+    "max_donors_per_target_category": 8,
+    "selected_donors_per_target_category": 2,
+    "scene_policy": "original_kitchen_non_kitchen"
+  },
+  "max_placement_attempts": 3,
+  "backend": {
+    "sam2_python": "/envs/sam/bin/python",
+    "sam2_model_path": "/models/sam2/checkpoint",
+    "sam2_device": "cuda",
+    "sam2_cpu_threads": 4,
+    "flux_python": "/envs/flux/bin/python",
+    "flux_model_path": "/models/flux2/checkpoints",
+    "flux_steps": 28,
+    "flux_guidance_scale": 4.0,
+    "flux_ROI_size": 512
+  },
+  "naming": {
+    "mode": "qwen27b_generate",
+    "python": "/envs/qwen/bin/python",
+    "model_path": "/models/Qwen3.5-27B",
+    "model_revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "batch_size": 4,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "enable_thinking": false
+  },
+  "version_name": "全新版"
+}

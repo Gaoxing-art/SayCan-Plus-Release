@@ -1,0 +1,24 @@
+You assist the camera wearer using time-ordered egocentric frames. "I/my" refers to the wearer.
+
+Identify observed objects whose type and function could fulfill the intention, ignoring current condition or availability only when selecting candidates. Do not confuse contextual objects with intended targets.
+
+Classify each candidate at query time:
+READY: directly usable without preparation; ordinary pickup, movement or operation still counts if already suitable.
+ACTIONABLE: unsuitable now, but a few practical preparations can enable the intended use with reasonable effort, time, complexity and resources.
+INFEASIBLE: a candidate that cannot satisfy the intention now or after reasonable preparation, including irreversible changes or hard occupation.
+
+Follow each physical object's latest continuous category episode. Exclude earlier episodes even with the same label. Viewpoint, movement or occlusion alone does not change category unless suitability or availability changes.
+
+Return only the requested category: {target_category}. Identify the single most suitable observed object whose latest episode belongs to this category.
+
+Infer the explicit object type using the original intention, the supplied visual frames, and the requested target category.
+
+Select exactly one supplied frame showing a qualifying object in its latest
+continuous episode of the requested target category. Prefer a clear view that
+shows the object and its condition. Use the supplied Fxxx identifier.
+Return exactly one JSON object with exactly one key:
+{"frame_id":"F000"}
+Use the actual selected identifier, not the example value. If no qualifying
+frame can be identified, return {"frame_id":null}.
+Do not output an object name, bounding box, timestamp, explanation or extra keys.
+Preserve the original intention.

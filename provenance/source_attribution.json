@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-27",
+  "raw_annotations": "Original 832 CVAT annotation/meta JSON and schema; official task splits preserved",
+  "active_geometry_code": "core/data_preparation/geometry_selection.py",
+  "vendor_licenses": "Included beside source in runtime pack",
+  "annotation_origins": "Pinned HF dataset: annotation_provenance/ supplies original annotation anchors, trajectories and source declarations",
+  "canonical_target_reconstruction": "Track-level selection from causal sampled annotations, annotation-origin evidence and geometry. Track representatives are ranked within each query/category slot."
+}

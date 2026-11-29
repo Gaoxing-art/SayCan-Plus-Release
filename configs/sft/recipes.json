@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "scope": "Release SFT recipes: eight GPUs, microbatch one, accumulation one; stage-specific learning rates.",
+  "recipes": {
+    "base": {
+      "image": {
+        "config": "configs/sft/base/image.json",
+        "effective_batch": 8,
+        "source_config_sha256": "585d83b9358636be217acf52306fb44ccaa204d3e9e23affb67a2be037b61916"
+      },
+      "frame": {
+        "config": "configs/sft/base/frame.json",
+        "effective_batch": 8,
+        "source_config_sha256": "f43ebdc77c91f9976aff7b4a860ad1d5a48a8ac39844c98140de56621749d3a1"
+      }
+    },
+    "human": {
+      "image": {
+        "config": "configs/sft/base/image.json",
+        "effective_batch": 8,
+        "source_config_sha256": "585d83b9358636be217acf52306fb44ccaa204d3e9e23affb67a2be037b61916"
+      },
+      "frame": {
+        "config": "configs/sft/base/frame.json",
+        "effective_batch": 8,
+        "source_config_sha256": "f43ebdc77c91f9976aff7b4a860ad1d5a48a8ac39844c98140de56621749d3a1"
+      }
+    },
+    "gemini": {
+      "image": {
+        "config": "configs/sft/base/image.json",
+        "effective_batch": 8,
+        "source_config_sha256": "585d83b9358636be217acf52306fb44ccaa204d3e9e23affb67a2be037b61916"
+      },
+      "frame": {
+        "config": "configs/sft/base/frame.json",
+        "effective_batch": 8,
+        "source_config_sha256": "f43ebdc77c91f9976aff7b4a860ad1d5a48a8ac39844c98140de56621749d3a1"
+      }
+    },
+    "claude": {
+      "image": {
+        "config": "configs/sft/kimi/image.json",
+        "effective_batch": 8,
+        "source_config_sha256": "31bd27569cc7183624439d74316f1789ec455cc38b92aa028f49be8c8838c86b"
+      },
+      "frame": {
+        "config": "configs/sft/claude/frame.json",
+        "effective_batch": 8,
+        "source_config_sha256": "c580dc2cf18e9c3f1b0bd4fb0502218c051961d6f7be24d3102020c5c31a8a51"
+      }
+    },
+    "kimi": {
+      "image": {
+        "config": "configs/sft/kimi/image.json",
+        "effective_batch": 8,
+        "source_config_sha256": "31bd27569cc7183624439d74316f1789ec455cc38b92aa028f49be8c8838c86b"
+      },
+      "frame": {
+        "config": "configs/sft/claude/frame.json",
+        "effective_batch": 8,
+        "source_config_sha256": "c580dc2cf18e9c3f1b0bd4fb0502218c051961d6f7be24d3102020c5c31a8a51"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 3,
+  "assets": "/work/saycan-assets",
+  "model": "/models/Qwen3-VL-8B-Thinking",
+  "augmentation_config": "configs/augmentation/fresh.json",
+  "verifiers": [
+    "human"
+  ],
+  "cpu_python": "python",
+  "sft_python": "/envs/sft/bin/python",
+  "grpo_python": "/envs/grpo/bin/python",
+  "inference_python": "/envs/sft/bin/python",
+  "gpu": "0",
+  "sft_world_size": 8,
+  "sft_micro_batch": 1,
+  "sft_accumulation": 1,
+  "grpo_world_size": 8,
+  "grpo_method": "ReFiD-GRPO",
+  "grpo_steps": 60,
+  "data_seed": 0,
+  "sft_seed": 20261004,
+  "grpo_seed": 20261006,
+  "test_split": "test",
+  "dataset": "/work/intentvideo"
+}
