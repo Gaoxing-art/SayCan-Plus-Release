@@ -1,74 +1,69 @@
 <div align="center">
 
 # SayCan+
-### Equip Your Buddy Assistant with Human Commonsense and Social Knowledge
+**Equip Your Buddy Assistant with Human Commonsense and Social Knowledge**
 
-[![Code](https://img.shields.io/badge/Code-GitHub-2563EB?logo=github&logoColor=white)](https://github.com/Gaoxing-art/SayCan-Plus-Release)
-[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-IntentVideo-FFD21E)](https://huggingface.co/datasets/520zzm/IntentVideo)
+[![Dataset on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-IntentVideo-FFD21E)](https://huggingface.co/datasets/520zzm/IntentVideo)
 
-**Zhiming Zhang · Juntao Liang · Wei Chen · Yuhe Tian · Junbin Xiao**
-
-[Overview](#from-object-recognition-to-object-availability) · [Benchmark](#intentvideo) · [Method](#how-saycan-works) · [Results](#results) · [Quickstart](#quickstart) · [Reproduction](#training-and-reproduction)
+[IntentVideo](#intentvideo) · [SayCan+](#how-saycan-works) · [Results](#results) · [Quickstart](#quickstart) · [Reproduction](#training-and-reproduction)
 
 </div>
+
+![A clean pan, a pan that needs washing, and a pan already in use illustrate the three availability states in IntentVideo.](assets/intentvideo_teaser.png)
 
 ## From object recognition to object availability
 
-**“What can I use to fry an egg?”** Recognizing a pan is only the beginning: a clean pan is ready, a dirty one needs washing, and one occupied by another unfinished dish may be unavailable. A useful assistant must connect the intention to **the object's current state, the preparation it needs, and the physical or social constraints on its use**.
+**“What can I use to fry an egg?”** A clean pan is ready to use. A pan in the sink may need washing. Using a pan that is already cooking another dish would interrupt the meal in progress. All three are pans, but the answer depends on what is happening when the question is asked.
 
-![IntentVideo: the same intention can require Ready, Actionable or Infeasible objects, with recent observations supplying the evidence.](assets/intentvideo_teaser.png)
-
-**IntentVideo** turns this question into *state-aware visual intention grounding*: given an intention and recent first-person video, select an evidence frame and locate an object in the requested availability state. **SayCan+** learns both to distinguish these states within a scene and to find observations that still support them.
+**IntentVideo** brings this distinction into first-person video. Given a request, a model finds an observation that still reflects the object's state and draws a box around the relevant instance. **SayCan+** learns to make these choices from examples of how the same kind of object can be ready, require preparation, or be unavailable.
 
 ## IntentVideo
 
-<div align="center">
+**832 videos · 3,916 human-written queries · 99.65 hours · 6 everyday settings**
 
-**832 videos · 3,916 intention queries · 99.65 hours · 6 fps**
-
-</div>
-
-| Requested state | What makes an object qualify? |
+| State | When does an object qualify? |
 |---|---|
-| **Ready** | It can fulfill the intention immediately. |
-| **Actionable** | Reasonable preparation would make it usable. |
-| **Infeasible** | Physical or social constraints prevent its intended use. |
+| **Ready** | The person can use it immediately. |
+| **Actionable** | A reasonable preparation step, or a sequence of steps, makes it usable. |
+| **Infeasible** | A physical or social constraint prevents its use for this request. |
 
-The benchmark combines **444 Ego4D, 351 EPIC-KITCHENS and 37 HD-EPIC clips**, split by video into **416 train / 208 validation / 208 test**. Queries link intentions to object states, reasons, boxes and temporal evidence.
+In the outdoor example below, a helper needs to clear a second walkway while the wearer works in the garden. The leaf blower would do the job, but the wearer is already using it. The hand on the blower helps explain why the helper needs another tool.
 
-![IntentVideo construction pipeline from first-person videos to intention queries, availability states and verified spatial-temporal annotations.](assets/intentvideo_construction.png)
+[![Six annotated episodes from Home, Kitchen, Other, Outdoor, Other Indoor, and Factory & Workshop. Each pairs a request with frames, object boxes, and an explanation.](assets/intentvideo_examples.png)](assets/intentvideo_examples.png)
 
-**Availability changes over time.** A clear earlier view may show the right object in a state that no longer holds. Each query supplies up to 32 frames from the preceding 135 seconds; eligible evidence belongs to the object's **latest continuous episode** in the requested state. Several supplied frames can therefore be valid answers.
+**Which observations count?** An object can leave the camera's view and still be available. An earlier box counts if it falls within the object's latest continuous episode in the requested state. A view from before an intervening state change can show the right object and still be out of date.
 
-> **Use the released 6 fps videos.** Annotation frame numbers and timestamps refer to these processed clips. The model's up-to-32-frame history is sampled from that timeline; 32 is the input length, not a different video frame rate.
+Annotators write the requests, assign states and record the relevant preparation or constraint. They review and correct the boxes propagated by the tracker. The videos come from Ego4D (444), EPIC-KITCHENS (351), and HD-EPIC (37). The train, validation, and test splits contain 416, 208, and 208 videos, respectively.
 
-[Browse and search the queries](https://huggingface.co/datasets/520zzm/IntentVideo/viewer/default/train) · [Download and data layout](docs/data.md) · [Annotation format](docs/annotation-format.md)
+The released videos run at **6 fps**. Frame IDs and timestamps refer to these clips. For evaluation, each query uses up to 32 frames sampled from the preceding 135 seconds.
+
+[Browse the queries](https://huggingface.co/datasets/520zzm/IntentVideo/viewer/default/train) · [Download the data](docs/data.md) · [Read the annotation format](docs/annotation-format.md)
 
 ## How SayCan+ works
 
-![SayCan+ method: state-contrastive insertion trains spatial grounding; repair-guided Frame-ID GRPO trains temporal evidence selection; the two adapters combine at inference.](assets/saycan_method.png)
+**Learning availability.** State-contrastive insertion preserves a Ready object in a real training image and adds an Actionable or Infeasible instance of the same category. During **State-Verify**, a verifier checks whether the proposed instance fits the request and the intended state. After editing and visual review, the image supplies two grounding examples. The scene and request stay the same, but changing the requested state changes which object the model should locate.
 
-**1. Learn which instance is usable — state-contrastive insertion.** Preserve a real Ready object and insert an Actionable or Infeasible instance of the same category into the scene. Intention-conditioned State-Verify checks the donor; placement, FLUX editing and visual review produce paired supervision. The same intention now points to different instances depending on the requested state. Spatial SFT learns object naming and grounding from original and accepted edited images.
+**Learning to select evidence.** ReFiD-GRPO rewards the temporal adapter for selecting any frame with valid evidence. After an incorrect frame choice, the policy tries again with that frame removed. A verified correction becomes a training target on the full history, where the original distractor is visible again.
 
-**2. Learn which observation still counts — ReFiD-GRPO.** The temporal policy receives a reward for choosing any state-valid frame. After a well-formed wrong choice, temporarily remove that frame and let the same policy try again. Keep ground-truth-verified corrections, then learn their answer tokens on the **complete original history**. This repair loss supplements GRPO without changing the original rollout rewards or advantages.
+![SayCan+ training and inference, including state-contrastive insertion, temporal policy repair, and the spatial grounder.](assets/saycan_method.png)
 
-At inference, a **temporal adapter selects a frame**, and a **spatial adapter names and localizes the object** in that frame. Both use Qwen3-VL-8B-Thinking with LoRA. The prediction is a frame ID and bounding box. [Method details](docs/method.md) · [Augmentation workflow](docs/fresh_augmentation.md)
+At inference, the temporal adapter selects a frame and the spatial adapter names and localizes an object in it. Both adapters use Qwen3-VL-8B-Thinking with LoRA. [Method details](docs/method.md) · [Augmentation workflow](docs/fresh_augmentation.md)
 
 ## Results
 
-Paper results on **1,151 positive test query–state slots**. Macro mIoU gives the three states equal weight; Micro mIoU averages over slots. Invalid evidence selections score zero.
+**Human State-Verify during training.** The two augmented configurations below use images from the pipeline in which human annotators verified each proposed availability state against the request. Base SFT uses the original training data. The table reports **model grounding scores** on the IntentVideo test set under *Separate* evaluation, where each prediction is requested for one state at a time.
 
 | Training configuration | Macro mIoU (%) | Micro mIoU (%) |
 |---|---:|---:|
 | Base SFT | 31.67 | 32.46 |
 | SFT + state-contrastive augmentation | 34.87 | 35.29 |
-| **SayCan+ (+ ReFiD-GRPO)** | **35.61** | **36.19** |
+| **SayCan+** (augmentation + ReFiD-GRPO) | **35.61** | **36.19** |
 
-State-contrastive augmentation improves grounding, and temporal repair further increases the aggregate score. [Full paper results, controls and evaluation protocol](docs/historical_results.md)
+Scores cover all 1,151 positive query–state pairs from 1,040 test queries. Macro mIoU weights the three states equally. Micro mIoU weights each pair equally. With frame predictions held fixed, augmentation alone improves macro mIoU by 2.36 points on the Base SFT frames. [Full results, including model-based State-Verify and ablations](docs/historical_results.md)
 
 ## Quickstart
 
-Start with Python 3.11 and Git. This audit verifies bundled runtime sources and documentation links using only the standard library:
+With Git and Python 3.11 installed, clone the repository and check that the release files are intact.
 
 ```bash
 git clone https://github.com/Gaoxing-art/SayCan-Plus-Release.git
@@ -76,7 +71,7 @@ cd SayCan-Plus-Release
 python3.11 tools/audit_release.py
 ```
 
-Look for `"status": "PASS"`. Then rebuild one real training task on CPU. The example downloads metadata only and needs no GPU or account:
+Once the check reports `"status": "PASS"`, you can rebuild one training task on CPU using only its metadata.
 
 ```bash
 work="$(mktemp -d)"
@@ -89,7 +84,7 @@ py="$work/venv/bin/python"
 "$py" tools/build_benchmark_inputs.py --mode verify --output "$work/build"
 ```
 
-The last command reports **`VERIFIED`**. For all splits and optional video downloads, follow the [CPU quickstart](docs/quickstart.md#1-inspect-the-benchmark-on-cpu). Downloads use the exact HF revision and checksum manifest in [configs/dataset.json](configs/dataset.json).
+The last command reports **`VERIFIED`**. For all splits and optional video downloads, follow the [CPU quickstart](docs/quickstart.md#1-inspect-the-benchmark-on-cpu). Downloads use the dataset revision and checksums in [configs/dataset.json](configs/dataset.json).
 
 ## Training and reproduction
 
@@ -100,20 +95,13 @@ The last command reports **`VERIFIED`**. For all splits and optional video downl
 | Run inference and score a completed model | [Inference and scoring](docs/quickstart.md#5-run-your-completed-dual-adapter-model) |
 | Move trained adapters to another machine | [Portable inference](docs/portable_inference.md) |
 
-The full recipe builds fresh augmentation with model downloads, API access, GPUs and Human State-Verify decisions. The release contains the code, runtime sources and public benchmark; the paper-trained adapters and per-slot predictions are not distributed. See the [training settings and validation scope](docs/reproduction.md).
+The release includes the benchmark, training and evaluation code, and runtime sources. Reproducing the full training run requires model downloads, API access, GPUs, and human verification for the configuration reported above. Paper-trained adapters and per-slot predictions are not included. [Training settings and validation scope](docs/reproduction.md)
 
-`requirements.txt` is the CPU entry point. GPU dependency sets live in `requirements/` because SFT, GRPO, naming, SAM2 and FLUX require different environments. [Installation guide](docs/models.md)
+For CPU work, install `requirements.txt`. The GPU stages have separate environments. [Installation guide](docs/models.md)
 
 ## Citation
 
-```bibtex
-@misc{zhang2026saycanplus,
-  title  = {SayCan+: Equip Your Buddy Assistant with Human Commonsense and Social Knowledge},
-  author = {Zhang, Zhiming and Liang, Juntao and Chen, Wei and Tian, Yuhe and Xiao, Junbin},
-  year   = {2026},
-  url    = {https://github.com/Gaoxing-art/SayCan-Plus-Release}
-}
-```
+[BibTeX citation for SayCan+](docs/citation.bib)
 
 ## License
 
