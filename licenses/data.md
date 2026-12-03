@@ -40,9 +40,9 @@ The IntentVideo maintainer confirms permission to publicly distribute the 444 pr
 
 When using source clips, retain the source attribution and applicable license information, and cite the corresponding dataset publications:
 
-- Grauman et al., *Ego4D: Around the World in 3,000 Hours of Egocentric Video*, CVPR 2022. [Official project and citation](https://ego4d-data.org/).
+- Grauman et al., *Ego4D: Around the World in 3,000 Hours of Egocentric Video*, 2022. [Official project and citation](https://ego4d-data.org/).
 - Damen et al., *Scaling Egocentric Vision: The EPIC-KITCHENS Dataset*, ECCV 2018, and *Rescaling Egocentric Vision: Collection, Pipeline and Challenges for EPIC-KITCHENS-100*, IJCV 2022, as appropriate to the source clips. [Official project and citations](https://epic-kitchens.github.io/2025).
-- Perrett et al., *HD-EPIC: A Highly-Detailed Egocentric Video Dataset*, CVPR 2025. [Official project and citation](https://hd-epic.github.io/site/).
+- Perrett et al., *HD-EPIC: A Highly-Detailed Egocentric Video Dataset*, 2025. [Official project and citation](https://hd-epic.github.io/site/).
 
 For the IntentVideo annotations and task, also cite *SayCan+: Equip Your Buddy Assistant with Human Commonsense and Social Knowledge*. The [code repository](https://github.com/Gaoxing-art/SayCan-Plus-Release) provides the implementation and evaluation protocol. Attribution does not replace any required permission or license acceptance.
 
