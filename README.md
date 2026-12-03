@@ -3,6 +3,7 @@
 # SayCan+
 **Equip Your Buddy Assistant with Human Commonsense and Social Knowledge**
 
+[![Code](https://img.shields.io/badge/Code-GitHub-2563EB?logo=github&logoColor=white)](https://github.com/Gaoxing-art/SayCan-Plus-Release)
 [![Dataset on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-IntentVideo-FFD21E)](https://huggingface.co/datasets/520zzm/IntentVideo)
 
 [IntentVideo](#intentvideo) · [SayCan+](#how-saycan-works) · [Results](#results) · [Quickstart](#quickstart) · [Reproduction](#training-and-reproduction)
